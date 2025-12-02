@@ -3,7 +3,6 @@ import mongoose from 'mongoose';
 const senhaSchema = new mongoose.Schema({
   numero: {
     type: String,
-    required: true,
     unique: true
   },
   tipo: {
