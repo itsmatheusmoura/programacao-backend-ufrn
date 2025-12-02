@@ -1,0 +1,421 @@
+{
+  "info": {
+    "name": "Sistema de Senhas - Consultório",
+    "description": "Collection completa para testar API de gerenciamento de senhas",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:3000",
+      "type": "string"
+    },
+    {
+      "key": "token",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Registrar Admin",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Admin Silva\",\n  \"email\": \"admin@consultorio.com\",\n  \"senha\": \"admin123\",\n  \"role\": \"admin\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/auth/registrar",
+              "host": ["{{base_url}}"],
+              "path": ["api", "auth", "registrar"]
+            }
+          }
+        },
+        {
+          "name": "Registrar Médico",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Dr. Carlos Medico\",\n  \"email\": \"medico@consultorio.com\",\n  \"senha\": \"medico123\",\n  \"role\": \"medico\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/auth/registrar",
+              "host": ["{{base_url}}"],
+              "path": ["api", "auth", "registrar"]
+            }
+          }
+        },
+        {
+          "name": "Registrar Atendente",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Maria Atendente\",\n  \"email\": \"atendente@consultorio.com\",\n  \"senha\": \"atendente123\",\n  \"role\": \"atendente\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/auth/registrar",
+              "host": ["{{base_url}}"],
+              "path": ["api", "auth", "registrar"]
+            }
+          }
+        },
+        {
+          "name": "Login Admin",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var jsonData = pm.response.json();",
+                  "pm.collectionVariables.set(\"token\", jsonData.dados.token);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@consultorio.com\",\n  \"senha\": \"admin123\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/auth/login",
+              "host": ["{{base_url}}"],
+              "path": ["api", "auth", "login"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Senhas",
+      "item": [
+        {
+          "name": "Retirar Senha Normal",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tipo\": \"normal\",\n  \"nomePaciente\": \"João Silva Normal\",\n  \"cpfPaciente\": \"11111111111\",\n  \"observacoes\": \"Consulta de rotina\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/senhas/retirar",
+              "host": ["{{base_url}}"],
+              "path": ["api", "senhas", "retirar"]
+            }
+          }
+        },
+        {
+          "name": "Retirar Senha Prioritária",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tipo\": \"prioritaria\",\n  \"nomePaciente\": \"Maria Santos Gestante\",\n  \"cpfPaciente\": \"22222222222\",\n  \"observacoes\": \"Gestante - 7 meses\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/senhas/retirar",
+              "host": ["{{base_url}}"],
+              "path": ["api", "senhas", "retirar"]
+            }
+          }
+        },
+        {
+          "name": "Retirar Senha Urgência",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tipo\": \"urgencia\",\n  \"nomePaciente\": \"Pedro Costa Urgente\",\n  \"cpfPaciente\": \"33333333333\",\n  \"observacoes\": \"Dor aguda no peito\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/senhas/retirar",
+              "host": ["{{base_url}}"],
+              "path": ["api", "senhas", "retirar"]
+            }
+          }
+        },
+        {
+          "name": "Listar Todas Senhas",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/senhas",
+              "host": ["{{base_url}}"],
+              "path": ["api", "senhas"]
+            }
+          }
+        },
+        {
+          "name": "Listar Senhas Aguardando",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/senhas/aguardando",
+              "host": ["{{base_url}}"],
+              "path": ["api", "senhas", "aguardando"]
+            }
+          }
+        },
+        {
+          "name": "Ver Estatísticas",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/senhas/estatisticas",
+              "host": ["{{base_url}}"],
+              "path": ["api", "senhas", "estatisticas"]
+            }
+          }
+        },
+        {
+          "name": "Chamar Próxima Senha",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"guiche\": 1\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/senhas/chamar",
+              "host": ["{{base_url}}"],
+              "path": ["api", "senhas", "chamar"]
+            }
+          }
+        },
+        {
+          "name": "Atender Senha",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/senhas/:id/atender",
+              "host": ["{{base_url}}"],
+              "path": ["api", "senhas", ":id", "atender"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "ID_DA_SENHA_AQUI"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Cancelar Senha (Admin)",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/senhas/:id",
+              "host": ["{{base_url}}"],
+              "path": ["api", "senhas", ":id"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "ID_DA_SENHA_AQUI"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Usuários (Admin)",
+      "item": [
+        {
+          "name": "Criar Usuário",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Novo Usuário\",\n  \"email\": \"novo@consultorio.com\",\n  \"senha\": \"senha123\",\n  \"role\": \"atendente\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/usuarios",
+              "host": ["{{base_url}}"],
+              "path": ["api", "usuarios"]
+            }
+          }
+        },
+        {
+          "name": "Listar Usuários",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/usuarios",
+              "host": ["{{base_url}}"],
+              "path": ["api", "usuarios"]
+            }
+          }
+        },
+        {
+          "name": "Buscar Usuário",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/usuarios/:id",
+              "host": ["{{base_url}}"],
+              "path": ["api", "usuarios", ":id"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "ID_DO_USUARIO_AQUI"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Atualizar Usuário",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Nome Atualizado\",\n  \"role\": \"medico\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/usuarios/:id",
+              "host": ["{{base_url}}"],
+              "path": ["api", "usuarios", ":id"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "ID_DO_USUARIO_AQUI"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Deletar Usuário",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/usuarios/:id",
+              "host": ["{{base_url}}"],
+              "path": ["api", "usuarios", ":id"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "ID_DO_USUARIO_AQUI"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
