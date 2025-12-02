@@ -40,20 +40,3 @@ export class ChamarSenhaDTO {
     return erros;
   }
 }
-
-export class AtualizarSenhaDTO {
-  constructor({ status, observacoes }) {
-    this.status = status;
-    this.observacoes = observacoes;
-  }
-
-  validar() {
-    const erros = [];
-
-    if (this.status && !['aguardando', 'chamada', 'atendida', 'cancelada'].includes(this.status)) {
-      erros.push('Status deve ser: aguardando, chamada, atendida ou cancelada');
-    }
-
-    return erros;
-  }
-}
